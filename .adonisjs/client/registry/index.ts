@@ -176,9 +176,15 @@ const routes = {
   },
   'ads_campaigns.trigger_sync': {
     methods: ["POST"],
+    pattern: '/accounts/ads/campaigns/sync',
+    tokens: [{"old":"/accounts/ads/campaigns/sync","type":0,"val":"accounts","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"ads","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"campaigns","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"sync","end":""}],
+    types: placeholder as Registry['ads_campaigns.trigger_sync']['types'],
+  },
+  'accountWiseSync': {
+    methods: ["POST"],
     pattern: '/accounts/ads/campaigns/:accountId/sync',
     tokens: [{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"accounts","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"ads","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"campaigns","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":1,"val":"accountId","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"sync","end":""}],
-    types: placeholder as Registry['ads_campaigns.trigger_sync']['types'],
+    types: placeholder as Registry['accountWiseSync']['types'],
   },
   'images.index': {
     methods: ["GET","HEAD"],

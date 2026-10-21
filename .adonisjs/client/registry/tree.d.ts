@@ -49,6 +49,7 @@ export interface ApiDefinition {
     index: typeof routes['ads_campaigns.index']
     triggerSync: typeof routes['ads_campaigns.trigger_sync']
   }
+  accountWiseSync: typeof routes['accountWiseSync']
   images: {
     index: typeof routes['images.index']
     upload: typeof routes['images.upload']

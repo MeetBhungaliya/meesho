@@ -130,6 +130,16 @@ export class MeeshoApiClient {
           continue
         }
 
+        if (res.status === 429 && attempt < maxRetries) {
+          const retryAfter = res.headers.get('retry-after')
+          const retryAfterSec = retryAfter ? parseInt(retryAfter, 10) : NaN
+          const delayMs = !isNaN(retryAfterSec)
+            ? retryAfterSec * 1000
+            : Math.min(30000, 2000 * Math.pow(2, attempt))
+          await this.sleep(delayMs)
+          continue
+        }
+
         if (!res.ok) {
           const body = await res.text().catch(() => 'Unknown error')
           throw new ApiError(

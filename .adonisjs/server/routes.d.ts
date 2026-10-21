@@ -32,7 +32,8 @@ export type ScannedRoutes = {
     'ads_campaigns.edit_catalogs': { paramsTuple?: []; params?: {} }
     'ads_campaigns.bulk_pause': { paramsTuple?: []; params?: {} }
     'ads_campaigns.index': { paramsTuple?: []; params?: {} }
-    'ads_campaigns.trigger_sync': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
+    'ads_campaigns.trigger_sync': { paramsTuple?: []; params?: {} }
+    'accountWiseSync': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.index': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.upload': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.retry': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
@@ -107,7 +108,8 @@ export type ScannedRoutes = {
     'ads_campaigns.pause': { paramsTuple?: []; params?: {} }
     'ads_campaigns.edit_catalogs': { paramsTuple?: []; params?: {} }
     'ads_campaigns.bulk_pause': { paramsTuple?: []; params?: {} }
-    'ads_campaigns.trigger_sync': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
+    'ads_campaigns.trigger_sync': { paramsTuple?: []; params?: {} }
+    'accountWiseSync': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.upload': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.retry': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'products.store': { paramsTuple?: []; params?: {} }

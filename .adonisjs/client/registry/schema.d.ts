@@ -345,6 +345,18 @@ export interface Registry {
   }
   'ads_campaigns.trigger_sync': {
     methods: ["POST"]
+    pattern: '/accounts/ads/campaigns/sync'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/ads_campaigns_controller').default['triggerSync']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ads_campaigns_controller').default['triggerSync']>>>
+    }
+  }
+  'accountWiseSync': {
+    methods: ["POST"]
     pattern: '/accounts/ads/campaigns/:accountId/sync'
     types: {
       body: {}

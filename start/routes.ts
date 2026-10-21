@@ -41,7 +41,10 @@ router
         router.post('/ads/campaigns/bulk-pause', [AdsCampaignsController, 'bulkPause'])
         router.get('/ads/campaigns', [AdsCampaignsController, 'index'])
         // Trigger background Meesho Ads sync (PostgreSQL-backed, non-blocking)
-        router.post('/ads/campaigns/:accountId/sync', [AdsCampaignsController, 'triggerSync'])
+        router.post('/ads/campaigns/sync', [AdsCampaignsController, 'triggerSync'])
+        router
+          .post('/ads/campaigns/:accountId/sync', [AdsCampaignsController, 'triggerSync'])
+          .as('accountWiseSync')
       })
       .prefix('accounts')
 

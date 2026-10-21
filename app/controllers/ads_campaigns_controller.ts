@@ -111,8 +111,11 @@ export default class AdsCampaignsController {
     const search = request.input('search', '').trim()
     const sortBy = request.input('sortBy', 'avg_roi')
     const sortOrder = request.input('sortOrder', 'desc').toLowerCase() === 'asc' ? 'asc' : 'desc'
+    const paginateInput = request.input('paginate', request.input('pagination', 'true'))
+    const shouldPaginate =
+      paginateInput !== 'false' && paginateInput !== false && paginateInput !== '0'
     const limit = Math.min(Math.max(Number(request.input('limit', 100)) || 100, 1), 500)
-    const cursor = request.input('cursor')
+    const cursor = shouldPaginate ? request.input('cursor') : null
 
     // Range filters
     const budgetMin = request.input('budgetMin')
@@ -177,7 +180,7 @@ export default class AdsCampaignsController {
       if (clicksMax) query.where('total_clicks', '<=', Number(clicksMax))
 
       // Apply cursor
-      if (cursor) {
+      if (shouldPaginate && cursor) {
         try {
           const decoded = JSON.parse(Buffer.from(cursor, 'base64').toString('utf-8'))
           const val = decoded.v
@@ -208,16 +211,18 @@ export default class AdsCampaignsController {
       )
       query.orderBy('id', sortOrder)
 
-      // Limit + 1 to check if hasMore
-      query.limit(limit + 1)
+      // Limit + 1 to check if hasMore (only if pagination is active)
+      if (shouldPaginate) {
+        query.limit(limit + 1)
+      }
 
       const campaigns = await query
 
-      const hasMore = campaigns.length > limit
-      const recordsToReturn = hasMore ? campaigns.slice(0, limit) : campaigns
+      const hasMore = shouldPaginate ? campaigns.length > limit : false
+      const recordsToReturn = shouldPaginate && hasMore ? campaigns.slice(0, limit) : campaigns
 
       let nextCursor: string | null = null
-      if (hasMore) {
+      if (shouldPaginate && hasMore) {
         const lastRecord = recordsToReturn[recordsToReturn.length - 1]
         const val =
           (lastRecord as any)[sortColumn.replace(/_([a-z])/g, (g) => g[1].toUpperCase())] ??
@@ -264,19 +269,23 @@ export default class AdsCampaignsController {
         )
       }
 
-      // Get count if first page (cursor not provided)
+      // Get count if first page (cursor not provided) or when pagination is disabled
       let totalCount = 0
       let aggregates = {}
       if (!cursor) {
-        const countQuery = query
-          .clone()
-          .clearOrder()
-          .clearLimit()
-          .clearSelect()
-          .count('* as total')
-          .first()
-        const countRes = await countQuery
-        totalCount = Number(countRes?.$extras.total || 0)
+        if (!shouldPaginate) {
+          totalCount = campaigns.length
+        } else {
+          const countQuery = query
+            .clone()
+            .clearOrder()
+            .clearLimit()
+            .clearSelect()
+            .count('* as total')
+            .first()
+          const countRes = await countQuery
+          totalCount = Number(countRes?.$extras.total || 0)
+        }
 
         // Get global aggregates across these accounts for filter limits (ignoring current range/search filters)
         const aggQuery = MeeshoCampaign.query()
@@ -387,36 +396,77 @@ export default class AdsCampaignsController {
   }
 
   /**
+   * POST /accounts/ads/campaigns/sync
    * POST /accounts/ads/campaigns/:accountId/sync
    *
-   * Triggers a background Meesho Ads sync for a specific account.
-   * Returns immediately — sync happens in the background.
+   * Triggers a background Meesho Ads sync for the specified account(s).
+   * Body / query: { accountIds?: number[] | string, accountId?: number }
+   * Returns immediately — sync happens in the background via BullMQ.
    * Prevents duplicate syncs using Redis distributed lock.
    */
-  async triggerSync({ auth, params, response }: HttpContext) {
+  async triggerSync({ auth, params, request, response }: HttpContext) {
     const user = await auth.authenticate()
 
-    const account = await Account.query()
-      .where('id', params.accountId)
-      .where('user_id', user.id)
-      .firstOrFail()
+    let targetAccountIds: number[] = []
 
-    const result = await SyncMeeshoAdsAccountJob.dispatchIfNotRunning({
-      accountId: account.id,
-      userId: user.id,
-    })
+    if (params.accountId) {
+      const singleId = Number(params.accountId)
+      if (!isNaN(singleId) && singleId > 0) {
+        targetAccountIds = [singleId]
+      }
+    } else {
+      const inputAccountIds = request.input('accountIds', request.input('accountId'))
+      if (Array.isArray(inputAccountIds)) {
+        targetAccountIds = inputAccountIds
+          .map((id) => Number(id))
+          .filter((id) => !isNaN(id) && id > 0)
+      } else if (typeof inputAccountIds === 'string' && inputAccountIds.trim().length > 0) {
+        targetAccountIds = inputAccountIds
+          .split(',')
+          .map((id) => Number(id.trim()))
+          .filter((id) => !isNaN(id) && id > 0)
+      } else if (typeof inputAccountIds === 'number' && inputAccountIds > 0) {
+        targetAccountIds = [inputAccountIds]
+      }
+    }
 
-    if (!result.queued) {
-      return response.ok({
-        queued: false,
-        reason: result.reason || 'already_running',
-        message: 'A sync is already running for this account',
+    if (targetAccountIds.length === 0) {
+      return response.badRequest({ message: 'accountIds is required to trigger sync' })
+    }
+
+    // Verify user owns these accounts
+    const accounts = await Account.query().whereIn('id', targetAccountIds).where('user_id', user.id)
+
+    if (accounts.length === 0) {
+      return response.forbidden({ message: 'No authorized accounts found for sync' })
+    }
+
+    // Dispatch sync job for each account (if not already running)
+    const results: Array<{ accountId: number; queued: boolean; reason?: string }> = []
+    for (const account of accounts) {
+      const res = await SyncMeeshoAdsAccountJob.dispatchIfNotRunning({
+        accountId: account.id,
+        userId: user.id,
+      })
+      results.push({
+        accountId: account.id,
+        queued: res.queued,
+        reason: res.reason,
       })
     }
 
+    const queuedCount = results.filter((r) => r.queued).length
+
     return response.ok({
-      queued: true,
-      message: 'Background sync started',
+      success: true,
+      queued: queuedCount > 0,
+      queuedCount,
+      totalRequested: accounts.length,
+      message:
+        queuedCount > 0
+          ? `Background sync queued for ${queuedCount} of ${accounts.length} account(s)`
+          : 'Sync is already running for the requested account(s)',
+      results,
     })
   }
 

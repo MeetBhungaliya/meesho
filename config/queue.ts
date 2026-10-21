@@ -15,6 +15,9 @@ export default defineConfig({
   worker: {
     concurrency: 1,
     idleDelay: '5s',
+    timeout: '2h',
+    stalledThreshold: '2h',
+    stalledInterval: '1m',
   },
 
   retry: {

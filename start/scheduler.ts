@@ -1,12 +1,11 @@
-import ScheduleMeeshoAdsSyncJob from '#jobs/schedule_meesho_ads_sync'
-
 /**
- * Schedules automatic Meesho Ads background sync for all active accounts.
- * Runs every 30 minutes. ScheduleMeeshoAdsSyncJob discovers all active accounts
- * and dispatches per-account SyncMeeshoAdsAccountJob instances, each protected
- * by a distributed Redis lock to prevent duplicates.
+ * Background Scheduler
  *
- * Future optimization: differentiate frequency by campaign status
- * (LIVE -> frequent, PAUSED -> lower frequency) by passing statusFilter.
+ * Automatic periodic Meesho Ads background sync has been disabled.
+ * Ads campaign data remains cached in PostgreSQL and is only synced
+ * on-demand when triggered by the user via the frontend header refresh button.
  */
-await ScheduleMeeshoAdsSyncJob.schedule({}).every('30m').run()
+
+// If periodic sync is ever needed in the future, it can be re-enabled here:
+// import ScheduleMeeshoAdsSyncJob from '#jobs/schedule_meesho_ads_sync'
+// await ScheduleMeeshoAdsSyncJob.schedule({}).every('30m').run()
