@@ -18,13 +18,11 @@ export interface ApiDefinition {
     getAllAccounts: typeof routes['accounts.get_all_accounts']
     createAccount: typeof routes['accounts.create_account']
     retryLogin: typeof routes['accounts.retry_login']
-    updatePassword: typeof routes['accounts.update_password']
     updateAccount: typeof routes['accounts.update_account']
     deleteAccount: typeof routes['accounts.delete_account']
   }
   dashboard: {
     getStats: typeof routes['dashboard.get_stats']
-    getPayments: typeof routes['dashboard.get_payments']
     getActivities: typeof routes['dashboard.get_activities']
     markActivityRead: typeof routes['dashboard.mark_activity_read']
     clearActivities: typeof routes['dashboard.clear_activities']
@@ -49,7 +47,6 @@ export interface ApiDefinition {
     index: typeof routes['ads_campaigns.index']
     triggerSync: typeof routes['ads_campaigns.trigger_sync']
   }
-  accountWiseSync: typeof routes['accountWiseSync']
   images: {
     index: typeof routes['images.index']
     upload: typeof routes['images.upload']
@@ -73,7 +70,6 @@ export interface ApiDefinition {
   }
   jobs: {
     active: typeof routes['jobs.active']
-    state: typeof routes['jobs.state']
   }
   telegramWebhook: {
     webhook: typeof routes['telegram_webhook.webhook']

@@ -1,11 +1,7 @@
 import Account from '#models/account'
 import { SESSION_STATUS } from '#services/external_api/constants'
 import { SessionManager } from '#services/external_api/session_manager'
-import {
-  createAccountValidator,
-  updateAccountPasswordValidator,
-  updateAccountValidator,
-} from '#validators/account'
+import { createAccountValidator, updateAccountValidator } from '#validators/account'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class AccountsController {
@@ -79,25 +75,6 @@ export default class AccountsController {
 
     return response.ok({
       message: 'Login retries initiated for all applicable accounts',
-    })
-  }
-  async updatePassword({ auth, params, request, response }: HttpContext) {
-    const user = await auth.authenticate()
-    const payload = await request.validateUsing(updateAccountPasswordValidator)
-
-    const account = await Account.query()
-      .where('id', params.accountId)
-      .where('user_id', user.id)
-      .firstOrFail()
-
-    account.password = payload.password
-    await account.save()
-
-    SessionManager.login(account.id.toString(), account.email, account.password).catch(() => {})
-
-    return response.ok({
-      message: 'Account password updated successfully',
-      data: account,
     })
   }
 

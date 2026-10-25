@@ -11,20 +11,4 @@ export default class JobsController {
     const jobs = await JobStateManager.getActiveJobs(typePrefix)
     return response.ok({ data: jobs })
   }
-
-  /**
-   * GET /jobs/:channelName/state
-   * Returns the full persisted state of a specific job.
-   * channelName is URL-encoded, e.g. flexi-growth-offer:abc-123
-   */
-  async state({ params, response }: HttpContext) {
-    const channelName = decodeURIComponent(params.channelName)
-    const state = await JobStateManager.getJobState(channelName)
-
-    if (!state) {
-      return response.notFound({ message: 'Job not found or expired' })
-    }
-
-    return response.ok({ data: state })
-  }
 }

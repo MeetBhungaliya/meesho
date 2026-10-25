@@ -103,18 +103,6 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/dashboard_controller').default['getStats']>>>
     }
   }
-  'dashboard.get_payments': {
-    methods: ["GET","HEAD"]
-    pattern: '/accounts/dashboard/payments'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/dashboard_controller').default['getPayments']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/dashboard_controller').default['getPayments']>>>
-    }
-  }
   'dashboard.get_activities': {
     methods: ["GET","HEAD"]
     pattern: '/accounts/dashboard/activities'
@@ -185,18 +173,6 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/accounts_controller').default['retryLogin']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/accounts_controller').default['retryLogin']>>>
-    }
-  }
-  'accounts.update_password': {
-    methods: ["PUT"]
-    pattern: '/accounts/update-password/:accountId'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#validators/account').updateAccountPasswordValidator)>>
-      paramsTuple: [ParamValue]
-      params: { accountId: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#validators/account').updateAccountPasswordValidator)>>
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/accounts_controller').default['updatePassword']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/accounts_controller').default['updatePassword']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'accounts.update_account': {
@@ -350,18 +326,6 @@ export interface Registry {
       body: {}
       paramsTuple: []
       params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/ads_campaigns_controller').default['triggerSync']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ads_campaigns_controller').default['triggerSync']>>>
-    }
-  }
-  'accountWiseSync': {
-    methods: ["POST"]
-    pattern: '/accounts/ads/campaigns/:accountId/sync'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { accountId: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/ads_campaigns_controller').default['triggerSync']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ads_campaigns_controller').default['triggerSync']>>>
@@ -557,18 +521,6 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/jobs_controller').default['active']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/jobs_controller').default['active']>>>
-    }
-  }
-  'jobs.state': {
-    methods: ["GET","HEAD"]
-    pattern: '/jobs/:channelName/state'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { channelName: ParamValue }
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/jobs_controller').default['state']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/jobs_controller').default['state']>>>
     }
   }
   'telegram_webhook.webhook': {

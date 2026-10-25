@@ -12,14 +12,12 @@ export type ScannedRoutes = {
     'users.me': { paramsTuple?: []; params?: {} }
     'accounts.get_all_accounts': { paramsTuple?: []; params?: {} }
     'dashboard.get_stats': { paramsTuple?: []; params?: {} }
-    'dashboard.get_payments': { paramsTuple?: []; params?: {} }
     'dashboard.get_activities': { paramsTuple?: []; params?: {} }
     'dashboard.mark_activity_read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'dashboard.clear_activities': { paramsTuple?: []; params?: {} }
     'dashboard.delete_activity': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'accounts.create_account': { paramsTuple?: []; params?: {} }
     'accounts.retry_login': { paramsTuple?: [ParamValue?]; params?: {'accountId'?: ParamValue} }
-    'accounts.update_password': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'accounts.update_account': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'accounts.delete_account': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'flexi_growth_offers.submit': { paramsTuple?: []; params?: {} }
@@ -33,7 +31,6 @@ export type ScannedRoutes = {
     'ads_campaigns.bulk_pause': { paramsTuple?: []; params?: {} }
     'ads_campaigns.index': { paramsTuple?: []; params?: {} }
     'ads_campaigns.trigger_sync': { paramsTuple?: []; params?: {} }
-    'accountWiseSync': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.index': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.upload': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.retry': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
@@ -50,7 +47,6 @@ export type ScannedRoutes = {
     'ad_account_configs.upsert': { paramsTuple?: []; params?: {} }
     'ad_account_configs.destroy': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'jobs.active': { paramsTuple?: []; params?: {} }
-    'jobs.state': { paramsTuple: [ParamValue]; params: {'channelName': ParamValue} }
     'telegram_webhook.webhook': { paramsTuple?: []; params?: {} }
     'health_checks.health': { paramsTuple?: []; params?: {} }
   }
@@ -59,7 +55,6 @@ export type ScannedRoutes = {
     'users.me': { paramsTuple?: []; params?: {} }
     'accounts.get_all_accounts': { paramsTuple?: []; params?: {} }
     'dashboard.get_stats': { paramsTuple?: []; params?: {} }
-    'dashboard.get_payments': { paramsTuple?: []; params?: {} }
     'dashboard.get_activities': { paramsTuple?: []; params?: {} }
     'accounts.retry_login': { paramsTuple?: [ParamValue?]; params?: {'accountId'?: ParamValue} }
     'ads_campaigns.index': { paramsTuple?: []; params?: {} }
@@ -70,7 +65,6 @@ export type ScannedRoutes = {
     'products.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'ad_account_configs.show': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'jobs.active': { paramsTuple?: []; params?: {} }
-    'jobs.state': { paramsTuple: [ParamValue]; params: {'channelName': ParamValue} }
     'health_checks.health': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
@@ -78,7 +72,6 @@ export type ScannedRoutes = {
     'users.me': { paramsTuple?: []; params?: {} }
     'accounts.get_all_accounts': { paramsTuple?: []; params?: {} }
     'dashboard.get_stats': { paramsTuple?: []; params?: {} }
-    'dashboard.get_payments': { paramsTuple?: []; params?: {} }
     'dashboard.get_activities': { paramsTuple?: []; params?: {} }
     'accounts.retry_login': { paramsTuple?: [ParamValue?]; params?: {'accountId'?: ParamValue} }
     'ads_campaigns.index': { paramsTuple?: []; params?: {} }
@@ -89,7 +82,6 @@ export type ScannedRoutes = {
     'products.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'ad_account_configs.show': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'jobs.active': { paramsTuple?: []; params?: {} }
-    'jobs.state': { paramsTuple: [ParamValue]; params: {'channelName': ParamValue} }
     'health_checks.health': { paramsTuple?: []; params?: {} }
   }
   POST: {
@@ -109,7 +101,6 @@ export type ScannedRoutes = {
     'ads_campaigns.edit_catalogs': { paramsTuple?: []; params?: {} }
     'ads_campaigns.bulk_pause': { paramsTuple?: []; params?: {} }
     'ads_campaigns.trigger_sync': { paramsTuple?: []; params?: {} }
-    'accountWiseSync': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.upload': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.retry': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'products.store': { paramsTuple?: []; params?: {} }
@@ -126,7 +117,6 @@ export type ScannedRoutes = {
     'ad_account_configs.destroy': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
   }
   PUT: {
-    'accounts.update_password': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'accounts.update_account': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'products.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }

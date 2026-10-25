@@ -11,12 +11,6 @@ export const createAccountValidator = vine.create(
   })
 )
 
-export const updateAccountPasswordValidator = vine.create(
-  vine.object({
-    password: password(),
-  })
-)
-
 export const updateAccountValidator = vine.create(
   vine.object({
     email: email().optional(),

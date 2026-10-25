@@ -54,12 +54,6 @@ const routes = {
     tokens: [{"old":"/accounts/dashboard/stats","type":0,"val":"accounts","end":""},{"old":"/accounts/dashboard/stats","type":0,"val":"dashboard","end":""},{"old":"/accounts/dashboard/stats","type":0,"val":"stats","end":""}],
     types: placeholder as Registry['dashboard.get_stats']['types'],
   },
-  'dashboard.get_payments': {
-    methods: ["GET","HEAD"],
-    pattern: '/accounts/dashboard/payments',
-    tokens: [{"old":"/accounts/dashboard/payments","type":0,"val":"accounts","end":""},{"old":"/accounts/dashboard/payments","type":0,"val":"dashboard","end":""},{"old":"/accounts/dashboard/payments","type":0,"val":"payments","end":""}],
-    types: placeholder as Registry['dashboard.get_payments']['types'],
-  },
   'dashboard.get_activities': {
     methods: ["GET","HEAD"],
     pattern: '/accounts/dashboard/activities',
@@ -95,12 +89,6 @@ const routes = {
     pattern: '/accounts/retry-login/:accountId?',
     tokens: [{"old":"/accounts/retry-login/:accountId?","type":0,"val":"accounts","end":""},{"old":"/accounts/retry-login/:accountId?","type":0,"val":"retry-login","end":""},{"old":"/accounts/retry-login/:accountId?","type":3,"val":"accountId","end":""}],
     types: placeholder as Registry['accounts.retry_login']['types'],
-  },
-  'accounts.update_password': {
-    methods: ["PUT"],
-    pattern: '/accounts/update-password/:accountId',
-    tokens: [{"old":"/accounts/update-password/:accountId","type":0,"val":"accounts","end":""},{"old":"/accounts/update-password/:accountId","type":0,"val":"update-password","end":""},{"old":"/accounts/update-password/:accountId","type":1,"val":"accountId","end":""}],
-    types: placeholder as Registry['accounts.update_password']['types'],
   },
   'accounts.update_account': {
     methods: ["PUT"],
@@ -179,12 +167,6 @@ const routes = {
     pattern: '/accounts/ads/campaigns/sync',
     tokens: [{"old":"/accounts/ads/campaigns/sync","type":0,"val":"accounts","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"ads","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"campaigns","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"sync","end":""}],
     types: placeholder as Registry['ads_campaigns.trigger_sync']['types'],
-  },
-  'accountWiseSync': {
-    methods: ["POST"],
-    pattern: '/accounts/ads/campaigns/:accountId/sync',
-    tokens: [{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"accounts","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"ads","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"campaigns","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":1,"val":"accountId","end":""},{"old":"/accounts/ads/campaigns/:accountId/sync","type":0,"val":"sync","end":""}],
-    types: placeholder as Registry['accountWiseSync']['types'],
   },
   'images.index': {
     methods: ["GET","HEAD"],
@@ -281,12 +263,6 @@ const routes = {
     pattern: '/jobs/active',
     tokens: [{"old":"/jobs/active","type":0,"val":"jobs","end":""},{"old":"/jobs/active","type":0,"val":"active","end":""}],
     types: placeholder as Registry['jobs.active']['types'],
-  },
-  'jobs.state': {
-    methods: ["GET","HEAD"],
-    pattern: '/jobs/:channelName/state',
-    tokens: [{"old":"/jobs/:channelName/state","type":0,"val":"jobs","end":""},{"old":"/jobs/:channelName/state","type":1,"val":"channelName","end":""},{"old":"/jobs/:channelName/state","type":0,"val":"state","end":""}],
-    types: placeholder as Registry['jobs.state']['types'],
   },
   'telegram_webhook.webhook': {
     methods: ["POST"],

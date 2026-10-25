@@ -12,6 +12,8 @@ export interface AuthenticatedWebSocket extends WebSocket {
   user?: User
   isAuthenticated: boolean
   isAlive: boolean
+  lastSeen?: number
+  authPromise?: Promise<User | null> | null
   channels: Set<string>
   ip?: string
 }
@@ -166,14 +168,25 @@ class Ws {
     // Setup heartbeat to terminate dead connections
     this.heartbeatInterval = setInterval(() => {
       if (!this.io) return
+      const now = Date.now()
       for (const client of this.io.clients as Set<AuthenticatedWebSocket>) {
-        if (client.isAlive === false) {
+        const lastSeen = client.lastSeen || 0
+        // Only terminate if the client has missed multiple heartbeats (no message or pong in > 65 seconds)
+        if (client.isAlive === false && now - lastSeen > 65000) {
+          logger.info(
+            { socketId: client.id, ip: client.ip },
+            'Terminating unresponsive WebSocket client'
+          )
           this.unsubscribeAll(client)
           client.terminate()
           continue
         }
         client.isAlive = false
-        client.ping()
+        try {
+          client.ping()
+        } catch {
+          // Socket might have closed
+        }
       }
     }, 30000)
 
@@ -188,32 +201,44 @@ class Ws {
       const socket = rawSocket as AuthenticatedWebSocket
       socket.id = crypto.randomUUID()
       socket.isAlive = true
+      socket.lastSeen = Date.now()
       socket.isAuthenticated = false
       socket.channels = new Set()
       socket.ip = request.socket.remoteAddress
 
       socket.on('pong', () => {
         socket.isAlive = true
+        socket.lastSeen = Date.now()
       })
 
       // Authenticate via upgrade request if token present
       const initialToken = this.extractToken(request)
       if (initialToken) {
-        const user = await this.verifyToken(initialToken)
-        if (user) {
-          socket.user = user
-          socket.isAuthenticated = true
-          socket.send(
-            JSON.stringify({
-              event: 'authenticated',
-              user: { id: user.id, email: user.email },
-            })
-          )
-        }
+        socket.authPromise = (async () => {
+          try {
+            const user = await this.verifyToken(initialToken)
+            if (user) {
+              socket.user = user
+              socket.isAuthenticated = true
+              socket.send(
+                JSON.stringify({
+                  event: 'authenticated',
+                  user: { id: user.id, email: user.email },
+                })
+              )
+            }
+            return user
+          } finally {
+            socket.authPromise = null
+          }
+        })()
       }
 
       // Handle incoming messages
       socket.on('message', async (raw) => {
+        socket.isAlive = true
+        socket.lastSeen = Date.now()
+
         let messageStr: string
         if (typeof raw === 'string') {
           messageStr = raw
@@ -255,21 +280,29 @@ class Ws {
               socket.send(JSON.stringify({ event: 'auth_error', message: 'Token is required' }))
               return
             }
-            const user = await this.verifyToken(token)
-            if (!user) {
-              socket.send(
-                JSON.stringify({ event: 'auth_error', message: 'Invalid or expired token' })
-              )
-              return
-            }
-            socket.user = user
-            socket.isAuthenticated = true
-            socket.send(
-              JSON.stringify({
-                event: 'authenticated',
-                user: { id: user.id, email: user.email },
-              })
-            )
+            socket.authPromise = (async () => {
+              try {
+                const user = await this.verifyToken(token)
+                if (!user) {
+                  socket.send(
+                    JSON.stringify({ event: 'auth_error', message: 'Invalid or expired token' })
+                  )
+                  return null
+                }
+                socket.user = user
+                socket.isAuthenticated = true
+                socket.send(
+                  JSON.stringify({
+                    event: 'authenticated',
+                    user: { id: user.id, email: user.email },
+                  })
+                )
+                return user
+              } finally {
+                socket.authPromise = null
+              }
+            })()
+            await socket.authPromise
             break
           }
 
@@ -279,6 +312,11 @@ class Ws {
                 JSON.stringify({ event: 'error', message: 'Channel is required for subscribe' })
               )
               return
+            }
+
+            // Wait if authentication is currently in flight
+            if (socket.authPromise) {
+              await socket.authPromise
             }
 
             if (socket.channels.size >= 100) {

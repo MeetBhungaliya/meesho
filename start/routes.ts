@@ -20,14 +20,12 @@ router
       .group(() => {
         router.get('/', [controllers.Accounts, 'getAllAccounts'])
         router.get('/dashboard/stats', [controllers.Dashboard, 'getStats'])
-        router.get('/dashboard/payments', [controllers.Dashboard, 'getPayments'])
         router.get('/dashboard/activities', [controllers.Dashboard, 'getActivities'])
         router.post('/dashboard/activities/:id/read', [controllers.Dashboard, 'markActivityRead'])
         router.delete('/dashboard/activities/clear', [controllers.Dashboard, 'clearActivities'])
         router.delete('/dashboard/activities/:id', [controllers.Dashboard, 'deleteActivity'])
         router.post('/add-account', [controllers.Accounts, 'createAccount'])
         router.get('/retry-login/:accountId?', [controllers.Accounts, 'retryLogin'])
-        router.put('/update-password/:accountId', [controllers.Accounts, 'updatePassword'])
         router.put('/:accountId', [controllers.Accounts, 'updateAccount'])
         router.delete('/:accountId', [controllers.Accounts, 'deleteAccount'])
         router.post('/flexi-growth-offer', [controllers.FlexiGrowthOffers, 'submit'])
@@ -42,9 +40,6 @@ router
         router.get('/ads/campaigns', [AdsCampaignsController, 'index'])
         // Trigger background Meesho Ads sync (PostgreSQL-backed, non-blocking)
         router.post('/ads/campaigns/sync', [AdsCampaignsController, 'triggerSync'])
-        router
-          .post('/ads/campaigns/:accountId/sync', [AdsCampaignsController, 'triggerSync'])
-          .as('accountWiseSync')
       })
       .prefix('accounts')
 
@@ -85,7 +80,6 @@ router
     router
       .group(() => {
         router.get('/active', [JobsController, 'active'])
-        router.get('/:channelName/state', [JobsController, 'state'])
       })
       .prefix('jobs')
   })

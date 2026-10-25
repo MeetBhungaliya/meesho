@@ -81,7 +81,7 @@ export default class AdLaunchJob extends Job<AdLaunchPayload> {
 
         // 3. Auto generate campaign_name (outer)
         if ('campaign_name' in finalPayload) {
-          finalPayload.campaign_name = `${supplierId} - ${todayStr}`
+          finalPayload.campaign_name = `${catalogId} - ${todayStr}`
         }
 
         // 4. Expand catalogs array for this specific catalog ID
