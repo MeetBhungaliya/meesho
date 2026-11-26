@@ -26,14 +26,18 @@ export default class AdvertisementsController {
       return response.badRequest({ message: 'Missing required fields' })
     }
 
-    const parsedCatalogIds = Array.isArray(catalogIds)
-      ? catalogIds.map(String)
-      : typeof catalogIds === 'string'
-        ? catalogIds
-            .split(',')
-            .map((id: string) => id.trim())
-            .filter(Boolean)
-        : []
+    const sanitizeCatalogId = (id: unknown) =>
+      String(id)
+        .replace(/['"\[\]]/g, '')
+        .trim()
+
+    const parsedCatalogIds = (
+      Array.isArray(catalogIds)
+        ? catalogIds.map(sanitizeCatalogId)
+        : typeof catalogIds === 'string'
+          ? catalogIds.split(/[\n,]/).map(sanitizeCatalogId)
+          : []
+    ).filter(Boolean)
 
     if (parsedCatalogIds.length === 0) {
       return response.badRequest({ message: 'catalogIds cannot be empty' })
@@ -80,7 +84,18 @@ export default class AdvertisementsController {
       return response.badRequest({ message: 'Missing required fields' })
     }
 
-    const parsedCatalogIds = Array.isArray(catalogIds) ? catalogIds.map(String) : []
+    const sanitizeCatalogId = (id: unknown) =>
+      String(id)
+        .replace(/['"\[\]]/g, '')
+        .trim()
+
+    const parsedCatalogIds = (
+      Array.isArray(catalogIds)
+        ? catalogIds.map(sanitizeCatalogId)
+        : typeof catalogIds === 'string'
+          ? catalogIds.split(/[\n,]/).map(sanitizeCatalogId)
+          : []
+    ).filter(Boolean)
 
     if (parsedCatalogIds.length === 0) {
       return response.badRequest({ message: 'catalogIds cannot be empty for retry' })

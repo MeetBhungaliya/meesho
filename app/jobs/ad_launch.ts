@@ -8,6 +8,8 @@ import { MeeshoApiClient } from '#services/external_api/client'
 import { JobStateManager } from '#services/job_state_manager'
 import { DateTime } from 'luxon'
 
+import { ApiError } from '#services/external_api/errors'
+
 export interface AdLaunchPayload {
   jobId: string
   accountId: string
@@ -63,8 +65,13 @@ export default class AdLaunchJob extends Job<AdLaunchPayload> {
     const failedItems: FailedItem[] = []
 
     for (let i = 0; i < catalogIds.length; i++) {
-      const catalogId = catalogIds[i].toString().trim()
+      const rawCatalogId = catalogIds[i].toString().trim()
+      const catalogId = rawCatalogId.replace(/['"\[\]]/g, '').trim()
       if (!catalogId) continue
+
+      const numericCatalogId = Number(catalogId)
+      const validCatalogId =
+        !Number.isNaN(numericCatalogId) && numericCatalogId > 0 ? numericCatalogId : catalogId
 
       try {
         // Construct the payload for this catalog
@@ -89,7 +96,7 @@ export default class AdLaunchJob extends Job<AdLaunchPayload> {
           const template = finalPayload.catalogs[0]
           const catalogItem: any = {
             ...template,
-            catalog_id: Number(catalogId) || catalogId,
+            catalog_id: validCatalogId,
           }
 
           // Auto generate campaign_name (inside catalog item)
@@ -101,7 +108,7 @@ export default class AdLaunchJob extends Job<AdLaunchPayload> {
         } else if (!finalPayload.catalogs) {
           finalPayload.catalogs = [
             {
-              catalog_id: Number(catalogId) || catalogId,
+              catalog_id: validCatalogId,
             },
           ]
         }
@@ -162,9 +169,25 @@ export default class AdLaunchJob extends Job<AdLaunchPayload> {
           successCount,
           failedCount,
         })
-      } catch (error) {
+      } catch (error: any) {
         failedCount++
-        const reason = (error as Error).message
+        let reason = error.message || 'Request failed'
+        if (error instanceof ApiError && error.body) {
+          try {
+            const parsed = typeof error.body === 'string' ? JSON.parse(error.body) : error.body
+            if (Array.isArray(parsed.errors) && parsed.errors.length > 0) {
+              reason = parsed.errors.join(', ')
+            } else if (parsed.message) {
+              reason = parsed.message
+            } else if (parsed.error) {
+              reason = parsed.error
+            }
+          } catch {
+            if (typeof error.body === 'string' && error.body.trim()) {
+              reason = error.body
+            }
+          }
+        }
         failedItems.push({ catalogId, reason })
 
         // Persist to Redis
