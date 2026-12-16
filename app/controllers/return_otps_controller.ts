@@ -1,17 +1,26 @@
 import { HttpContext } from '@adonisjs/core/http'
+import Account from '#models/account'
 import { MeeshoApiClient } from '#services/external_api/client'
 import { ApiError, SessionError } from '#services/external_api/errors'
 
 export default class ReturnOtpsController {
-  async fetch({ request, response }: HttpContext) {
+  async fetch({ request, response, auth }: HttpContext) {
     const { accountIds } = request.only(['accountIds'])
 
     if (!Array.isArray(accountIds) || accountIds.length === 0) {
       return response.badRequest({ message: 'accountIds array is required and cannot be empty' })
     }
 
+    const user = await auth.authenticate()
+    const requestedIds = [...new Set(accountIds.map(String))]
+    const accounts = await Account.query()
+      .where('user_id', user.id)
+      .whereIn('id', requestedIds)
+      .orderBy('id', 'asc')
+
     const results = await Promise.all(
-      accountIds.map(async (accountId: string) => {
+      accounts.map(async (account) => {
+        const accountId = account.id.toString()
         try {
           const client = await MeeshoApiClient.forAccount(accountId)
           const supplier = client.supplier
