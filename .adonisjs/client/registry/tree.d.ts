@@ -47,6 +47,10 @@ export interface ApiDefinition {
     index: typeof routes['ads_campaigns.index']
     triggerSync: typeof routes['ads_campaigns.trigger_sync']
   }
+  businessDashboard: {
+    index: typeof routes['business_dashboard.index']
+    triggerSync: typeof routes['business_dashboard.trigger_sync']
+  }
   images: {
     index: typeof routes['images.index']
     upload: typeof routes['images.upload']

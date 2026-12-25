@@ -2,6 +2,8 @@ import app from '@adonisjs/core/services/app'
 import env from '#start/env'
 import { defineConfig } from '@adonisjs/lucid'
 
+const useSsl = env.get('DB_SSL') ?? app.inProduction
+
 const dbConfig = defineConfig({
   connection: env.get('DB_CONNECTION'),
 
@@ -15,9 +17,11 @@ const dbConfig = defineConfig({
         user: env.get('DB_USER'),
         password: env.get('DB_PASSWORD'),
         database: env.get('DB_DATABASE'),
-        ssl: {
-          rejectUnauthorized: true,
-        },
+        ssl: useSsl
+          ? {
+              rejectUnauthorized: true,
+            }
+          : false,
       },
 
       migrations: {

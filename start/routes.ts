@@ -4,6 +4,7 @@ const ProductsController = () => import('#controllers/products_controller')
 const AdAccountConfigsController = () => import('#controllers/ad_account_configs_controller')
 const AdvertisementsController = () => import('#controllers/advertisements_controller')
 const AdsCampaignsController = () => import('#controllers/ads_campaigns_controller')
+const BusinessDashboardController = () => import('#controllers/business_dashboard_controller')
 const JobsController = () => import('#controllers/jobs_controller')
 import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
@@ -40,6 +41,9 @@ router
         router.get('/ads/campaigns', [AdsCampaignsController, 'index'])
         // Trigger background Meesho Ads sync (PostgreSQL-backed, non-blocking)
         router.post('/ads/campaigns/sync', [AdsCampaignsController, 'triggerSync'])
+        // Business Dashboard product insights (PostgreSQL-backed)
+        router.get('/business-dashboard/products', [BusinessDashboardController, 'index'])
+        router.post('/business-dashboard/sync', [BusinessDashboardController, 'triggerSync'])
       })
       .prefix('accounts')
 

@@ -6,6 +6,7 @@ import { ApiError, SessionError } from '#services/external_api/errors'
 import Account from '#models/account'
 import { MeeshoApiClient } from '#services/external_api/client'
 import MeeshoCampaign, { SYNC_STATUS } from '#models/meesho_campaign'
+import AdsSyncRun, { ADS_SYNC_RUN_STATUS } from '#models/ads_sync_run'
 import logger from '@adonisjs/core/services/logger'
 import Ws from '#services/ws'
 
@@ -272,6 +273,7 @@ export default class AdsCampaignsController {
       // Get count if first page (cursor not provided) or when pagination is disabled
       let totalCount = 0
       let aggregates = {}
+      let lastSyncedAt: string | undefined
       if (!cursor) {
         if (!shouldPaginate) {
           totalCount = campaigns.length
@@ -345,6 +347,18 @@ export default class AdsCampaignsController {
             },
           }
         }
+
+        const latestRun = await AdsSyncRun.query()
+          .whereIn('account_id', accountIds)
+          .where('status', ADS_SYNC_RUN_STATUS.SUCCESS)
+          .whereNotNull('completed_at')
+          .orderBy('completed_at', 'desc')
+          .select('completed_at')
+          .first()
+
+        if (latestRun?.completedAt) {
+          lastSyncedAt = latestRun.completedAt.toISO() ?? undefined
+        }
       }
 
       const sanitized = recordsToReturn.map((c) => ({
@@ -380,6 +394,7 @@ export default class AdsCampaignsController {
         },
         meta: {
           total: totalCount,
+          last_synced_at: lastSyncedAt,
           aggregates,
         },
       })

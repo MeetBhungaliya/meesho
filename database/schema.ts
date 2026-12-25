@@ -8,19 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class AccountSchema extends BaseModel {
-  static $columns = [
-    'autoAcceptOrders',
-    'createdAt',
-    'email',
-    'id',
-    'lastLoginAt',
-    'password',
-    'provider',
-    'sessionError',
-    'sessionStatus',
-    'updatedAt',
-    'userId',
-  ] as const
+  static $columns = ['autoAcceptOrders', 'createdAt', 'email', 'id', 'lastLoginAt', 'password', 'provider', 'sessionError', 'sessionStatus', 'updatedAt', 'userId'] as const
   $columns = AccountSchema.$columns
   @column()
   declare autoAcceptOrders: boolean
@@ -47,15 +35,7 @@ export class AccountSchema extends BaseModel {
 }
 
 export class AdAccountConfigSchema extends BaseModel {
-  static $columns = [
-    'accountId',
-    'apiUrl',
-    'createdAt',
-    'dynamicFields',
-    'id',
-    'payload',
-    'updatedAt',
-  ] as const
+  static $columns = ['accountId', 'apiUrl', 'createdAt', 'dynamicFields', 'id', 'payload', 'updatedAt'] as const
   $columns = AdAccountConfigSchema.$columns
   @column()
   declare accountId: number
@@ -74,22 +54,7 @@ export class AdAccountConfigSchema extends BaseModel {
 }
 
 export class AdsSyncRunSchema extends BaseModel {
-  static $columns = [
-    'accountId',
-    'completedAt',
-    'createdAt',
-    'errorMessage',
-    'failedRecords',
-    'id',
-    'pagesProcessed',
-    'processedRecords',
-    'startedAt',
-    'status',
-    'syncRunId',
-    'totalPages',
-    'totalRecords',
-    'updatedAt',
-  ] as const
+  static $columns = ['accountId', 'completedAt', 'createdAt', 'errorMessage', 'failedRecords', 'id', 'pagesProcessed', 'processedRecords', 'startedAt', 'status', 'syncRunId', 'totalPages', 'totalRecords', 'updatedAt'] as const
   $columns = AdsSyncRunSchema.$columns
   @column()
   declare accountId: number
@@ -122,18 +87,7 @@ export class AdsSyncRunSchema extends BaseModel {
 }
 
 export class AuthAccessTokenSchema extends BaseModel {
-  static $columns = [
-    'abilities',
-    'createdAt',
-    'expiresAt',
-    'hash',
-    'id',
-    'lastUsedAt',
-    'name',
-    'tokenableId',
-    'type',
-    'updatedAt',
-  ] as const
+  static $columns = ['abilities', 'createdAt', 'expiresAt', 'hash', 'id', 'lastUsedAt', 'name', 'tokenableId', 'type', 'updatedAt'] as const
   $columns = AuthAccessTokenSchema.$columns
   @column()
   declare abilities: string
@@ -157,18 +111,94 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class BusinessDashboardProductSchema extends BaseModel {
+  static $columns = ['accountId', 'clicksPerc', 'clicksValue', 'conversionRatePerc', 'conversionRateValue', 'createdAt', 'id', 'lastSeenAt', 'lastSeenSyncId', 'ordersPerc', 'ordersValue', 'productId', 'productImage', 'productName', 'ratingsValue', 'returnsPerc', 'returnsValue', 'salesPerc', 'salesValue', 'syncStatus', 'updatedAt', 'viewsPerc', 'viewsValue'] as const
+  $columns = BusinessDashboardProductSchema.$columns
+  @column()
+  declare accountId: number
+  @column()
+  declare clicksPerc: number
+  @column()
+  declare clicksValue: number
+  @column()
+  declare conversionRatePerc: number
+  @column()
+  declare conversionRateValue: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime()
+  declare lastSeenAt: DateTime | null
+  @column()
+  declare lastSeenSyncId: string | null
+  @column()
+  declare ordersPerc: number
+  @column()
+  declare ordersValue: number
+  @column()
+  declare productId: bigint | number
+  @column()
+  declare productImage: string | null
+  @column()
+  declare productName: string
+  @column()
+  declare ratingsValue: number | null
+  @column()
+  declare returnsPerc: number
+  @column()
+  declare returnsValue: number
+  @column()
+  declare salesPerc: number
+  @column()
+  declare salesValue: string
+  @column()
+  declare syncStatus: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare viewsPerc: number
+  @column()
+  declare viewsValue: number
+}
+
+export class BusinessDashboardSyncRunSchema extends BaseModel {
+  static $columns = ['accountId', 'completedAt', 'createdAt', 'dataUpdatedAt', 'errorMessage', 'failedRecords', 'id', 'pagesProcessed', 'processedRecords', 'startedAt', 'status', 'syncRunId', 'totalPages', 'totalRecords', 'updatedAt'] as const
+  $columns = BusinessDashboardSyncRunSchema.$columns
+  @column()
+  declare accountId: number
+  @column.dateTime()
+  declare completedAt: DateTime | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.dateTime()
+  declare dataUpdatedAt: DateTime | null
+  @column()
+  declare errorMessage: string | null
+  @column()
+  declare failedRecords: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare pagesProcessed: number
+  @column()
+  declare processedRecords: number
+  @column.dateTime()
+  declare startedAt: DateTime
+  @column()
+  declare status: string
+  @column()
+  declare syncRunId: string
+  @column()
+  declare totalPages: number
+  @column()
+  declare totalRecords: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+}
+
 export class DashboardActivitySchema extends BaseModel {
-  static $columns = [
-    'action',
-    'createdAt',
-    'detail',
-    'id',
-    'read',
-    'time',
-    'type',
-    'updatedAt',
-    'userId',
-  ] as const
+  static $columns = ['action', 'createdAt', 'detail', 'id', 'read', 'time', 'type', 'updatedAt', 'userId'] as const
   $columns = DashboardActivitySchema.$columns
   @column()
   declare action: string
@@ -191,41 +221,7 @@ export class DashboardActivitySchema extends BaseModel {
 }
 
 export class MeeshoCampaignSchema extends BaseModel {
-  static $columns = [
-    'accountId',
-    'bidType',
-    'budgetType',
-    'budgetUtilised',
-    'campaignId',
-    'campaignName',
-    'campaignSrc',
-    'campaignType',
-    'catalogCount',
-    'catalogId',
-    'conversionRate',
-    'cpc',
-    'createdAt',
-    'derivedBidType',
-    'id',
-    'isGmvMaxSmartCampaign',
-    'isMigrating',
-    'isSmartCampaign',
-    'isSmartCampaignRestartAllowed',
-    'lastSeenAt',
-    'lastSeenSyncId',
-    'orderCount',
-    'revenue',
-    'roi',
-    'startDate',
-    'status',
-    'syncStatus',
-    'tillBudgetLasts',
-    'totalBudget',
-    'totalClicks',
-    'totalViews',
-    'updatedAt',
-    'vgFlag',
-  ] as const
+  static $columns = ['accountId', 'bidType', 'budgetType', 'budgetUtilised', 'campaignId', 'campaignName', 'campaignSrc', 'campaignType', 'catalogCount', 'catalogId', 'conversionRate', 'cpc', 'createdAt', 'derivedBidType', 'id', 'isGmvMaxSmartCampaign', 'isMigrating', 'isSmartCampaign', 'isSmartCampaignRestartAllowed', 'lastSeenAt', 'lastSeenSyncId', 'orderCount', 'revenue', 'roi', 'startDate', 'status', 'syncStatus', 'tillBudgetLasts', 'totalBudget', 'totalClicks', 'totalViews', 'updatedAt', 'vgFlag'] as const
   $columns = MeeshoCampaignSchema.$columns
   @column()
   declare accountId: number
@@ -295,20 +291,214 @@ export class MeeshoCampaignSchema extends BaseModel {
   declare vgFlag: boolean | null
 }
 
+export class MeeshoLabelDocumentSchema extends BaseModel {
+  static $columns = ['accountId', 'awb', 'color', 'createdAt', 'errorCode', 'errorMessage', 'id', 'jobAccountId', 'jobId', 'orderId', 'processedAt', 'processedPageNumber', 'processedPdfS3Key', 'quantity', 'rawPdfS3Key', 'size', 'sku', 'sourcePageNumber', 'status', 'subOrderId', 'updatedAt'] as const
+  $columns = MeeshoLabelDocumentSchema.$columns
+  @column()
+  declare accountId: number
+  @column()
+  declare awb: string | null
+  @column()
+  declare color: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare errorCode: string | null
+  @column()
+  declare errorMessage: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare jobAccountId: number
+  @column()
+  declare jobId: string
+  @column()
+  declare orderId: string | null
+  @column.dateTime()
+  declare processedAt: DateTime | null
+  @column()
+  declare processedPageNumber: number | null
+  @column()
+  declare processedPdfS3Key: string | null
+  @column()
+  declare quantity: number | null
+  @column()
+  declare rawPdfS3Key: string | null
+  @column()
+  declare size: string | null
+  @column()
+  declare sku: string | null
+  @column()
+  declare sourcePageNumber: number
+  @column()
+  declare status: string
+  @column()
+  declare subOrderId: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class MeeshoLabelJobAccountSchema extends BaseModel {
+  static $columns = ['accountId', 'attemptCount', 'completedAt', 'createdAt', 'currentStep', 'currentStepProgress', 'errorCode', 'errorMessage', 'id', 'identifier', 'jobId', 'meeshoRequestId', 'processedPdfS3Key', 'progressPercent', 'rawPdfS3Key', 'requestedAt', 'status', 'successfulSuborders', 'supplierId', 'supplierName', 'totalSuborders', 'updatedAt'] as const
+  $columns = MeeshoLabelJobAccountSchema.$columns
+  @column()
+  declare accountId: number
+  @column()
+  declare attemptCount: number | null
+  @column.dateTime()
+  declare completedAt: DateTime | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare currentStep: string | null
+  @column()
+  declare currentStepProgress: number | null
+  @column()
+  declare errorCode: string | null
+  @column()
+  declare errorMessage: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare identifier: string | null
+  @column()
+  declare jobId: string
+  @column()
+  declare meeshoRequestId: string | null
+  @column()
+  declare processedPdfS3Key: string | null
+  @column()
+  declare progressPercent: number | null
+  @column()
+  declare rawPdfS3Key: string | null
+  @column.dateTime()
+  declare requestedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare successfulSuborders: number | null
+  @column()
+  declare supplierId: string | null
+  @column()
+  declare supplierName: string | null
+  @column()
+  declare totalSuborders: number | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class MeeshoLabelJobSchema extends BaseModel {
+  static $columns = ['completedAccounts', 'completedAt', 'createdAt', 'currentStep', 'currentStepProgress', 'errorCode', 'errorMessage', 'failedAccounts', 'failedLabels', 'finalPdfS3Key', 'finalPdfSize', 'id', 'processedLabels', 'startedAt', 'status', 'totalAccounts', 'totalLabels', 'type', 'updatedAt', 'userId'] as const
+  $columns = MeeshoLabelJobSchema.$columns
+  @column()
+  declare completedAccounts: number | null
+  @column.dateTime()
+  declare completedAt: DateTime | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare currentStep: string | null
+  @column()
+  declare currentStepProgress: number | null
+  @column()
+  declare errorCode: string | null
+  @column()
+  declare errorMessage: string | null
+  @column()
+  declare failedAccounts: number | null
+  @column()
+  declare failedLabels: number | null
+  @column()
+  declare finalPdfS3Key: string | null
+  @column()
+  declare finalPdfSize: number | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare processedLabels: number | null
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare totalAccounts: number | null
+  @column()
+  declare totalLabels: number | null
+  @column()
+  declare type: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class MeeshoLabelScheduleAccountSchema extends BaseModel {
+  static $columns = ['accountId', 'id', 'scheduleId'] as const
+  $columns = MeeshoLabelScheduleAccountSchema.$columns
+  @column()
+  declare accountId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare scheduleId: number
+}
+
+export class MeeshoLabelScheduleRunSchema extends BaseModel {
+  static $columns = ['completedAt', 'createdAt', 'id', 'jobId', 'scheduleId', 'scheduledFor', 'startedAt', 'status'] as const
+  $columns = MeeshoLabelScheduleRunSchema.$columns
+  @column.dateTime()
+  declare completedAt: DateTime | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare jobId: string | null
+  @column()
+  declare scheduleId: number
+  @column.dateTime()
+  declare scheduledFor: DateTime
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+}
+
+export class MeeshoLabelScheduleSchema extends BaseModel {
+  static $columns = ['createdAt', 'cronExpression', 'daysOfWeek', 'enabled', 'filter', 'frequency', 'id', 'lastRunAt', 'name', 'nextRunAt', 'runTime', 'timezone', 'updatedAt', 'userId'] as const
+  $columns = MeeshoLabelScheduleSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare cronExpression: string | null
+  @column()
+  declare daysOfWeek: any | null
+  @column()
+  declare enabled: boolean
+  @column()
+  declare filter: any | null
+  @column()
+  declare frequency: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime()
+  declare lastRunAt: DateTime | null
+  @column()
+  declare name: string
+  @column.dateTime()
+  declare nextRunAt: DateTime | null
+  @column()
+  declare runTime: string
+  @column()
+  declare timezone: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
 export class ProductSchema extends BaseModel {
-  static $columns = [
-    'createdAt',
-    'currentStock',
-    'id',
-    'imagePath',
-    'isActive',
-    'minimumStock',
-    'name',
-    'note',
-    'price',
-    'updatedAt',
-    'userId',
-  ] as const
+  static $columns = ['createdAt', 'currentStock', 'id', 'imagePath', 'isActive', 'minimumStock', 'name', 'note', 'price', 'updatedAt', 'userId'] as const
   $columns = ProductSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -352,19 +542,7 @@ export class RefreshTokenSchema extends BaseModel {
 }
 
 export class ShippingPriceSchema extends BaseModel {
-  static $columns = [
-    'accountId',
-    'batchName',
-    'createdAt',
-    'errorMessage',
-    'id',
-    'imagePath',
-    'isProcessed',
-    'meeshoImageUrl',
-    'price',
-    'subSubCategoryId',
-    'updatedAt',
-  ] as const
+  static $columns = ['accountId', 'batchName', 'createdAt', 'errorMessage', 'id', 'imagePath', 'isProcessed', 'meeshoImageUrl', 'price', 'subSubCategoryId', 'updatedAt'] as const
   $columns = ShippingPriceSchema.$columns
   @column()
   declare accountId: number
@@ -391,16 +569,7 @@ export class ShippingPriceSchema extends BaseModel {
 }
 
 export class StockTransactionSchema extends BaseModel {
-  static $columns = [
-    'changeAmount',
-    'createdAt',
-    'id',
-    'note',
-    'productId',
-    'stockAfter',
-    'type',
-    'userId',
-  ] as const
+  static $columns = ['changeAmount', 'createdAt', 'id', 'note', 'productId', 'stockAfter', 'type', 'userId'] as const
   $columns = StockTransactionSchema.$columns
   @column()
   declare changeAmount: number

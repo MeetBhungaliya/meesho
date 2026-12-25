@@ -8,6 +8,7 @@ export const controllers = {
   AdAccountConfigs: () => import('#controllers/ad_account_configs_controller'),
   AdsCampaigns: () => import('#controllers/ads_campaigns_controller'),
   Advertisements: () => import('#controllers/advertisements_controller'),
+  BusinessDashboard: () => import('#controllers/business_dashboard_controller'),
   Dashboard: () => import('#controllers/dashboard_controller'),
   FlexiGrowthOffers: () => import('#controllers/flexi_growth_offers_controller'),
   HealthChecks: () => import('#controllers/health_checks_controller'),

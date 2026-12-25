@@ -31,6 +31,8 @@ export type ScannedRoutes = {
     'ads_campaigns.bulk_pause': { paramsTuple?: []; params?: {} }
     'ads_campaigns.index': { paramsTuple?: []; params?: {} }
     'ads_campaigns.trigger_sync': { paramsTuple?: []; params?: {} }
+    'business_dashboard.index': { paramsTuple?: []; params?: {} }
+    'business_dashboard.trigger_sync': { paramsTuple?: []; params?: {} }
     'images.index': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.upload': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.retry': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
@@ -58,6 +60,7 @@ export type ScannedRoutes = {
     'dashboard.get_activities': { paramsTuple?: []; params?: {} }
     'accounts.retry_login': { paramsTuple?: [ParamValue?]; params?: {'accountId'?: ParamValue} }
     'ads_campaigns.index': { paramsTuple?: []; params?: {} }
+    'business_dashboard.index': { paramsTuple?: []; params?: {} }
     'images.index': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'products.analytics': { paramsTuple?: []; params?: {} }
     'products.categories': { paramsTuple?: []; params?: {} }
@@ -75,6 +78,7 @@ export type ScannedRoutes = {
     'dashboard.get_activities': { paramsTuple?: []; params?: {} }
     'accounts.retry_login': { paramsTuple?: [ParamValue?]; params?: {'accountId'?: ParamValue} }
     'ads_campaigns.index': { paramsTuple?: []; params?: {} }
+    'business_dashboard.index': { paramsTuple?: []; params?: {} }
     'images.index': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'products.analytics': { paramsTuple?: []; params?: {} }
     'products.categories': { paramsTuple?: []; params?: {} }
@@ -101,6 +105,7 @@ export type ScannedRoutes = {
     'ads_campaigns.edit_catalogs': { paramsTuple?: []; params?: {} }
     'ads_campaigns.bulk_pause': { paramsTuple?: []; params?: {} }
     'ads_campaigns.trigger_sync': { paramsTuple?: []; params?: {} }
+    'business_dashboard.trigger_sync': { paramsTuple?: []; params?: {} }
     'images.upload': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'images.retry': { paramsTuple: [ParamValue]; params: {'accountId': ParamValue} }
     'products.store': { paramsTuple?: []; params?: {} }

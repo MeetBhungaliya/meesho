@@ -168,6 +168,18 @@ const routes = {
     tokens: [{"old":"/accounts/ads/campaigns/sync","type":0,"val":"accounts","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"ads","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"campaigns","end":""},{"old":"/accounts/ads/campaigns/sync","type":0,"val":"sync","end":""}],
     types: placeholder as Registry['ads_campaigns.trigger_sync']['types'],
   },
+  'business_dashboard.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/accounts/business-dashboard/products',
+    tokens: [{"old":"/accounts/business-dashboard/products","type":0,"val":"accounts","end":""},{"old":"/accounts/business-dashboard/products","type":0,"val":"business-dashboard","end":""},{"old":"/accounts/business-dashboard/products","type":0,"val":"products","end":""}],
+    types: placeholder as Registry['business_dashboard.index']['types'],
+  },
+  'business_dashboard.trigger_sync': {
+    methods: ["POST"],
+    pattern: '/accounts/business-dashboard/sync',
+    tokens: [{"old":"/accounts/business-dashboard/sync","type":0,"val":"accounts","end":""},{"old":"/accounts/business-dashboard/sync","type":0,"val":"business-dashboard","end":""},{"old":"/accounts/business-dashboard/sync","type":0,"val":"sync","end":""}],
+    types: placeholder as Registry['business_dashboard.trigger_sync']['types'],
+  },
   'images.index': {
     methods: ["GET","HEAD"],
     pattern: '/images/:accountId',

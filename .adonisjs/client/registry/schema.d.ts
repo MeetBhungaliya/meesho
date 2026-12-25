@@ -331,6 +331,30 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/ads_campaigns_controller').default['triggerSync']>>>
     }
   }
+  'business_dashboard.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/accounts/business-dashboard/products'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/business_dashboard_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/business_dashboard_controller').default['index']>>>
+    }
+  }
+  'business_dashboard.trigger_sync': {
+    methods: ["POST"]
+    pattern: '/accounts/business-dashboard/sync'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/business_dashboard_controller').default['triggerSync']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/business_dashboard_controller').default['triggerSync']>>>
+    }
+  }
   'images.index': {
     methods: ["GET","HEAD"]
     pattern: '/images/:accountId'
